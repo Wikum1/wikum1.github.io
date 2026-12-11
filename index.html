@@ -1,0 +1,1861 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/svg+xml" href="/logos/cyber-octopus.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Wikum Surindu — software engineering, selected projects and research."
+    />
+    <title>Wikum Surindu — Beyond the Code</title>
+    <style>
+      /* CRITICAL PRELOADER CSS */
+
+      #intro[hidden] {
+        display: none !important;
+      }
+
+      #intro {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: radial-gradient(
+          ellipse at center,
+          #ffffff 30%,
+          #f3f4f6 100%
+        );
+
+        color: #111;
+        font-family: Inter, Arial, sans-serif;
+        overflow: hidden;
+        transition: opacity 0.45s ease;
+      }
+
+      #intro .intro-inner {
+        width: 100%;
+        max-width: 1000px;
+        padding: 20px;
+        box-sizing: border-box;
+        text-align: center;
+      }
+
+      .intro-brand {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 4px;
+        color: #888;
+        margin-bottom: 15px;
+      }
+
+      #intro .intro-inner h2 {
+        font-size: clamp(28px, 4vw, 48px);
+        font-weight: 600;
+        letter-spacing: -2px;
+        line-height: 1.1;
+        margin: 0 0 12px;
+      }
+
+      #intro .intro-inner p {
+        font-size: 16px;
+        font-style: italic;
+        color: #777;
+        margin: 0;
+      }
+
+      #solar-system-3d {
+        position: relative;
+        display: block;
+        width: min(800px, 92vw);
+        height: clamp(220px, 42vh, 420px);
+        min-height: 220px;
+        margin: 15px auto;
+        overflow: hidden;
+      }
+
+      #solar-system-3d canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      #intro-percent {
+        font-size: 32px;
+        font-weight: 400;
+        letter-spacing: -1px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .intro-progress {
+        width: 180px;
+        height: 2px;
+        background: #e5e5e5;
+        border-radius: 10px;
+        margin: 16px auto;
+        overflow: hidden;
+      }
+
+      #intro-progress-bar {
+        width: 0%;
+        height: 100%;
+        background: #171717;
+        border-radius: 10px;
+      }
+
+      #intro-status {
+        font-size: 10px;
+        letter-spacing: 3px;
+        color: #888;
+        margin-top: 15px;
+      }
+
+      #intro-skip {
+        display: inline-block;
+        margin-top: 22px;
+        padding: 8px 16px;
+        border: none;
+        background: transparent;
+        color: #888;
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      #intro.intro-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      body:has(#intro:not([hidden])) {
+        overflow: hidden;
+      }
+
+      @media (max-width: 600px) {
+        #intro .intro-inner {
+          padding: 15px;
+        }
+
+        #solar-system-3d {
+          width: 100%;
+          height: 260px;
+        }
+
+        #intro .intro-inner h2 {
+          font-size: 30px;
+        }
+
+        #intro .intro-inner p {
+          font-size: 13px;
+        }
+
+        #intro-percent {
+          font-size: 26px;
+        }
+
+        .intro-brand,
+        #intro-status {
+          font-size: 9px;
+          letter-spacing: 2px;
+        }
+      }
+      /* SOLAR SYSTEM — SMOOTH INITIALIZATION */
+
+      #solar-system-3d canvas {
+        opacity: 0;
+        transition: opacity 0.35s ease;
+      }
+
+      #solar-system-3d.solar-ready canvas {
+        opacity: 1;
+      }
+
+      /* Temporary loading indicator */
+
+      #solar-system-3d:not(.solar-ready):empty::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+
+        width: 48px;
+        height: 48px;
+
+        border: 2px solid #e2e5e9;
+        border-top-color: #172033;
+        border-radius: 50%;
+
+        animation: solarBootSpin 0.9s linear infinite;
+      }
+
+      @keyframes solarBootSpin {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #solar-system-3d canvas {
+          transition: none;
+        }
+
+        #solar-system-3d::before {
+          animation: none !important;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-BlG4gEsg.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CEVPVIfJ.css">
+  </head>
+  <body>
+    <!-- ADVANCED 3D SOLAR SYSTEM PRELOADER -->
+
+    <div id="intro" role="status" aria-label="Opening portfolio" hidden>
+      <div class="intro-inner">
+        <span class="intro-brand"> WIKUM SURINDU / PORTFOLIO </span>
+
+        <h2>Entering my universe.</h2>
+
+        <p>Curiosity is where everything begins.</p>
+
+        <!-- Three.js 3D Canvas Container -->
+        <div id="solar-system-3d" aria-hidden="true"></div>
+
+        <!-- Loading Percentage -->
+        <div id="intro-percent" aria-hidden="true">0%</div>
+
+        <!-- Loading Progress Bar -->
+        <div class="intro-progress" aria-hidden="true">
+          <div id="intro-progress-bar"></div>
+        </div>
+
+        <!-- Loading Status -->
+        <div id="intro-status" aria-hidden="true">INITIALIZING UNIVERSE</div>
+
+        <!-- Skip Button -->
+        <button id="intro-skip" type="button">Skip intro ↗</button>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const el = document.getElementById("intro");
+
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return;
+        }
+
+        const percent = document.getElementById("intro-percent");
+        const progress = document.getElementById("intro-progress-bar");
+        const status = document.getElementById("intro-status");
+        const skip = document.getElementById("intro-skip");
+
+        const duration = 5000;
+
+        el.hidden = false;
+
+        const start = performance.now();
+
+        let frame;
+        let ended = false;
+        let fallback;
+
+        function finish() {
+          if (ended) return;
+
+          ended = true;
+
+          cancelAnimationFrame(frame);
+          clearTimeout(fallback);
+
+          percent.textContent = "100%";
+          progress.style.width = "100%";
+          status.textContent = "READY TO EXPLORE";
+
+          el.classList.add("intro-out");
+
+          setTimeout(() => {
+            el.hidden = true;
+          }, 450);
+        }
+
+        function tick(now) {
+          const n = Math.min(100, Math.floor(((now - start) / duration) * 100));
+
+          percent.textContent = n + "%";
+          progress.style.width = n + "%";
+
+          if (n < 25) {
+            status.textContent = "INITIALIZING UNIVERSE";
+          } else if (n < 50) {
+            status.textContent = "ALIGNING PLANETS";
+          } else if (n < 75) {
+            status.textContent = "EXPLORING THE COSMOS";
+          } else if (n < 100) {
+            status.textContent = "PREPARING EXPERIENCE";
+          } else {
+            status.textContent = "READY TO EXPLORE";
+          }
+
+          if (n === 100) {
+            finish();
+          } else {
+            frame = requestAnimationFrame(tick);
+          }
+        }
+
+        skip.addEventListener("click", finish);
+
+        frame = requestAnimationFrame(tick);
+
+        fallback = setTimeout(finish, 6500);
+      })();
+    </script>
+
+    <a class="skip" href="#about">Skip to content</a>
+
+    <!-- Premium Animated Glass Navbar -->
+    <nav class="glass-navbar">
+      <a class="brand" href="#home">
+        <!-- Animated Cyber Octopus Logo -->
+        <div class="cyber-logo" aria-hidden="true">
+          <img
+            src="/logos/cyber-octopus.svg"
+            class="cyber-octopus"
+            alt=""
+            width="64"
+            height="64"
+          />
+        </div>
+
+        <!-- Brand Name -->
+        <span class="brand-name">Wikum Surindu</span>
+      </a>
+
+      <!-- Mobile Menu -->
+      <button
+        id="menu"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navlinks"
+      >
+        ☰
+      </button>
+
+      <!-- Navigation Links -->
+      <div id="navlinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
+        <a href="#research">Research</a>
+        <a href="#journey">Journey</a>
+
+        <a class="nav-contact" href="#contact"> Contact ↗ </a>
+      </div>
+    </nav>
+
+    <main>
+      <header id="home" class="hero hero-v2">
+        <!-- Cinematic background -->
+        <!-- <canvas id="waves" aria-hidden="true"></canvas> -->
+
+        <!-- Neural Nest Hero Background -->
+        <div class="neural-nest-background" aria-hidden="true">
+          <video
+            id="neural-nest-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            tabindex="-1"
+          >
+            <source src="./videos/neural-nest.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+
+        <!-- Personal identity -->
+        <div class="hero-copy">
+          <h1>Wikum Surindu</h1>
+
+          <p class="hero-profession">
+            Associate Software Engineer &amp; Full-Stack Developer
+          </p>
+
+          <div class="hero-credentials">
+            <div class="credential">
+              <img
+                class="credential-logo sliit-logo"
+                src="./logos/sliit.png"
+                alt="SLIIT logo"
+              />
+              <span> BSc (Hons) in Information Technology · SLIIT </span>
+            </div>
+
+            <div class="credential">
+              <img
+                class="credential-logo znr-logo"
+                src="./logos/znr.png"
+                alt="ZNR Solutions logo"
+              />
+              <span> Associate Software Engineer at ZNR</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom action dock -->
+
+        <!-- Premium Bottom Action Dock -->
+        <div class="hero-dock">
+          <div class="hero-buttons">
+            <a class="glass-button" href="./resume.pdf" download>
+              Download CV
+            </a>
+
+            <!-- <a class="glass-button" href="./resume.pdf" download>
+              Download Resume
+            </a> -->
+
+            <a class="glass-button" href="#contact"> Contact Info </a>
+          </div>
+
+          <div class="hero-socials">
+            <!-- GitHub -->
+            <a
+              class="social-icon"
+              href="https://github.com/Wikum1"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <i class="fa-brands fa-github"></i>
+            </a>
+
+            <!-- LinkedIn -->
+            <a
+              class="social-icon"
+              href="https://www.linkedin.com/in/wikum-surindu-bb748b30a/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+
+            <!-- Research -->
+            <!-- <a
+              class="social-icon"
+              href="#research"
+              aria-label="Research"
+              title="Research"
+            >
+              <i class="fa-brands fa-researchgate"></i>
+            </a> -->
+
+            <!-- WhatsApp placeholder -->
+            <!-- WhatsApp -->
+            <a
+              class="social-icon"
+              href="https://wa.me/94703141361"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              title="WhatsApp"
+            >
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+
+        <a class="hero-scroll" href="#about">
+          SCROLL TO DISCOVER
+          <span>↓</span>
+        </a>
+      </header>
+
+      <section id="about" class="about-bento">
+        <div class="heading">
+          <span>THE PERSON</span>
+          <h2>Beyond the code.</h2>
+        </div>
+
+        <div class="silver-bento">
+          <!-- FRAMELESS PORTRAIT -->
+
+          <div class="bento-portrait">
+            <img
+              src="./about-portrait.webp"
+              alt="Wikum Surindu"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- PROFESSIONAL INTRODUCTION -->
+
+          <article class="bento-tile bento-intro">
+            <div class="bento-label">THE PERSON BEHIND THE CODE</div>
+
+            <h3>Engineering ideas into impact.</h3>
+
+            <p>
+              I am an Associate Software Engineer and Full-Stack Developer with
+              a passion for transforming complex ideas into reliable, scalable,
+              and meaningful digital solutions.
+            </p>
+
+            <p>
+              My experience spans full-stack web development, mobile
+              applications, enterprise software, AI integration, and database
+              management. Alongside my professional career, I am pursuing a BSc
+              (Hons) in Information Technology at SLIIT, exploring intelligent
+              systems and research driven innovation.
+            </p>
+
+            <p>
+              I believe great software goes beyond functionality it combines
+              thoughtful design, clean architecture, and meaningful user
+              experiences. Driven by curiosity and continuous learning, I strive
+              to build technology that creates real world impact.
+            </p>
+          </article>
+
+          <!-- ACADEMIC CARD -->
+
+          <!-- ACADEMIC CARD -->
+          <article class="bento-tile bento-academic institution-card">
+            <img
+              class="institution-watermark"
+              src="./logos/sliit.png"
+              alt=""
+              aria-hidden="true"
+            />
+
+            <div class="institution-content">
+              <small class="institution-label"> ACADEMIC STANDING </small>
+
+              <div class="institution-line"></div>
+
+              <h3>SLIIT</h3>
+
+              <p class="institution-role">
+                BSc (Hons) in Information Technology
+              </p>
+
+              <p class="institution-description">
+                Sri Lanka Institute of Information Technology
+              </p>
+
+              <div class="institution-footer">
+                <span class="institution-status">
+                  <i></i>
+                  Undergraduate
+                </span>
+
+                <span>Information Technology</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- EXPERIENCE CARD -->
+          <article class="bento-tile bento-experience institution-card">
+            <img
+              class="institution-watermark"
+              src="./logos/znr.png"
+              alt=""
+              aria-hidden="true"
+            />
+
+            <div class="institution-content">
+              <small class="institution-label"> PROFESSIONAL EXPERIENCE </small>
+
+              <div class="institution-line"></div>
+
+              <h3>ZNR Tech</h3>
+
+              <p class="institution-role">Associate Software Engineer</p>
+
+              <p class="institution-description">
+                Full-Stack Development & Software Engineering
+              </p>
+
+              <div class="institution-footer">
+                <span class="institution-status">
+                  <i></i>
+                  Currently Working
+                </span>
+
+                <span>Apr 2026 – Present</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- EXPERIENCE CARD -->
+
+          <!-- DEVELOPMENT APPROACH -->
+
+          <article class="bento-tile bento-workflow">
+            <div class="bento-label">MY DEVELOPMENT APPROACH</div>
+
+            <h3>From logic to impact.</h3>
+
+            <div class="development-flow">
+              <div class="flow-step">
+                <div class="flow-icon">
+                  <i class="fa-regular fa-lightbulb"></i>
+                </div>
+                <span>Idea</span>
+              </div>
+
+              <div class="flow-connector" aria-hidden="true">
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+
+              <div class="flow-step">
+                <div class="flow-icon">
+                  <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <span>Design</span>
+              </div>
+
+              <div class="flow-connector" aria-hidden="true">
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+
+              <div class="flow-step">
+                <div class="flow-icon">
+                  <i class="fa-solid fa-code"></i>
+                </div>
+                <span>Code</span>
+              </div>
+
+              <div class="flow-connector" aria-hidden="true">
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+
+              <div class="flow-step">
+                <div class="flow-icon">
+                  <i class="fa-solid fa-rocket"></i>
+                </div>
+                <span>Deploy</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="skills" class="skills-v2">
+        <div class="heading">
+          <span>THE TOOLKIT</span>
+
+          <h2>Technical expertise.</h2>
+
+          <p>The technologies behind what I build.</p>
+        </div>
+
+        <div class="skills-container">
+          <div class="skill-navigation">
+            <div id="filters" class="filters"></div>
+          </div>
+
+          <div id="skillgrid" class="skillgrid"></div>
+
+          <!-- <div class="skills-footer"> -->
+          <span id="skill-count"></span>
+
+          <!-- <span>EXPLORE MY STACK</span> -->
+          <!-- </div> -->
+        </div>
+      </section>
+
+      <!-- =====================================
+     03 / PROFESSIONAL EXPERIENCE
+====================================== -->
+
+      <section id="experience">
+        <div class="heading">
+          <span>PROFESSIONAL LIFE</span>
+          <h2>Experience.</h2>
+        </div>
+
+        <article class="exp-container">
+          <!-- COMPANY HEADER -->
+
+          <div class="exp-company-header">
+            <div class="exp-company-logo">
+              <img src="/logos/znr.png" alt="ZNR Solutions" loading="lazy" />
+            </div>
+
+            <div class="exp-company-info">
+              <span class="exp-eyebrow"> PROFESSIONAL EXPERIENCE </span>
+
+              <h3>ZNR Tech (Pvt) Ltd</h3>
+
+              <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Colombo, Western Province, Sri Lanka
+              </p>
+
+              <span class="exp-work-mode"> On-site </span>
+            </div>
+
+            <a
+              href="https://znr-tech.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="exp-company-link"
+              aria-label="Visit ZNR Solutions website"
+            >
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+
+          <!-- CAREER TIMELINE -->
+
+          <div class="exp-timeline">
+            <!-- CURRENT POSITION -->
+
+            <div class="exp-role">
+              <div class="exp-timeline-dot active"></div>
+
+              <div class="exp-role-content">
+                <div class="exp-role-header">
+                  <h4>Associate Software Engineer</h4>
+
+                  <span class="exp-current">
+                    <span></span>
+                    Current
+                  </span>
+                </div>
+
+                <p class="exp-date">April 2026 – Present · Full-time</p>
+
+                <p class="exp-role-description">
+                  Contributing to full-stack software development, enterprise
+                  applications, database management, API integration and
+                  international client projects, with a focus on maintainable
+                  and user-centric digital solutions.
+                </p>
+              </div>
+            </div>
+
+            <!-- PREVIOUS POSITION -->
+
+            <div class="exp-role">
+              <div class="exp-timeline-dot"></div>
+
+              <div class="exp-role-content">
+                <div class="exp-role-header">
+                  <h4>Software Engineer Intern</h4>
+                </div>
+
+                <p class="exp-date">December 2025 – April 2026 · Internship</p>
+
+                <p class="exp-role-description">
+                  Gained practical experience in software development, web
+                  technologies, debugging and collaborative engineering while
+                  contributing to real-world development projects.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT SECTION HEADING -->
+
+          <div class="exp-project-heading">
+            <span>SELECTED PROFESSIONAL PROJECTS</span>
+
+            <h3>Turning experience into impact.</h3>
+
+            <p>
+              Selected enterprise applications and client projects developed
+              during my professional journey at ZNR Tech.
+            </p>
+          </div>
+
+          <!-- PROFESSIONAL PROJECTS -->
+
+          <div class="professional-projects">
+            <!-- PROJECT 01: PRIME ATS -->
+
+            <article class="professional-project">
+              <div class="project-card-header">
+                <div class="project-card-icon">
+                  <i class="fa-solid fa-users-gear"></i>
+                </div>
+
+                <div>
+                  <h4>PRIME ATS</h4>
+                  <p>Human Resource Management System</p>
+                </div>
+              </div>
+
+              <span class="project-category">
+                ENTERPRISE SOFTWARE DEVELOPMENT
+              </span>
+
+              <p class="project-description">
+                Developed a comprehensive Human Resource Management System using
+                PHP, Laravel and MySQL to streamline HR processes and internal
+                business operations.
+              </p>
+
+              <ul class="project-features">
+                <li>
+                  Developed employee management functionality for managing
+                  workforce information.
+                </li>
+
+                <li>Implemented attendance management functionality.</li>
+
+                <li>
+                  Developed payroll management features to support salary
+                  processing.
+                </li>
+
+                <li>Implemented recruitment management workflows.</li>
+
+                <li>
+                  Developed an administrative dashboard for managing HR
+                  operations.
+                </li>
+
+                <li>Implemented reporting and analytics functionality.</li>
+              </ul>
+
+              <div class="project-tech-stack">
+                <span>
+                  <i class="devicon-php-plain colored"></i>
+                  PHP
+                </span>
+
+                <span>
+                  <i class="devicon-laravel-original colored"></i>
+                  Laravel
+                </span>
+
+                <span>
+                  <i class="devicon-mysql-original colored"></i>
+                  MySQL
+                </span>
+              </div>
+
+              <div class="project-card-footer">
+                <i class="fa-solid fa-lock"></i>
+
+                Enterprise Application
+              </div>
+            </article>
+
+            <!-- PROJECT 02: MY REMODELLING -->
+
+            <article class="professional-project">
+              <div class="project-card-header">
+                <div class="project-card-icon">
+                  <i class="fa-solid fa-building"></i>
+                </div>
+
+                <div>
+                  <h4>My Remodelling</h4>
+                  <p>Construction & Remodelling · Canada</p>
+                </div>
+              </div>
+
+              <span class="project-category">
+                INTERNATIONAL CLIENT PROJECT
+              </span>
+
+              <p class="project-description">
+                Developed a custom WordPress website for a Canadian construction
+                and remodelling business, tailored to its industry and business
+                requirements.
+              </p>
+
+              <ul class="project-features">
+                <li>
+                  Developed a custom WordPress website for the construction
+                  industry.
+                </li>
+
+                <li>
+                  Integrated Advanced Custom Fields (ACF) for structured content
+                  management.
+                </li>
+
+                <li>
+                  Implemented dynamic content using custom WordPress
+                  functionality.
+                </li>
+
+                <li>
+                  Used SCSS to implement custom styling and maintainable
+                  stylesheets.
+                </li>
+
+                <li>
+                  Delivered a professional digital presence for an international
+                  client.
+                </li>
+              </ul>
+
+              <div class="project-tech-stack">
+                <span>
+                  <i class="devicon-wordpress-plain colored"></i>
+                  WordPress
+                </span>
+
+                <span>
+                  <i class="fa-solid fa-sliders"></i>
+                  ACF
+                </span>
+
+                <span>
+                  <i class="devicon-sass-original colored"></i>
+                  SCSS
+                </span>
+              </div>
+
+              <div class="project-card-footer">
+                <a
+                  href="https://myremodelling.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-live-link"
+                >
+                  View Live Website
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- PROJECT 03: ZNR CORPORATE WEBSITE -->
+
+            <article class="professional-project corporate-project">
+              <div class="corporate-logo">
+                <img src="/logos/znr.png" alt="ZNR Solutions" loading="lazy" />
+              </div>
+
+              <div class="corporate-content">
+                <span class="project-category">
+                  ADDITIONAL PROFESSIONAL CONTRIBUTION
+                </span>
+
+                <h4>ZNR Tech – Corporate Website</h4>
+
+                <p>
+                  Contributed to the development of the official ZNR Tech
+                  corporate website, supporting the company's professional
+                  digital presence and online brand identity.
+                </p>
+
+                <div class="corporate-tags">
+                  <span>Corporate Website</span>
+                  <span>Web Development</span>
+                  <span>Digital Presence</span>
+                </div>
+              </div>
+
+              <a
+                href="https://znr-tech.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-live-link"
+              >
+                Visit Website
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </article>
+          </div>
+        </article>
+
+        <!-- LIFE AT ZNR -->
+
+        <div class="exp-gallery-section">
+          <div class="exp-gallery-heading">
+            <span>BEYOND THE DESK</span>
+            <h3>Life at ZNR.</h3>
+
+            <p>
+              Beyond the code — the people, experiences, and shared moments that
+              shape my professional journey.
+            </p>
+          </div>
+
+          <div class="exp-gallery">
+            <!-- Column 01 -->
+            <div class="exp-gallery-column">
+              <button class="exp-gallery-item" type="button">
+                <img
+                  src="/images/experience/znr-1.webp"
+                  alt="Office group selfie"
+                  loading="lazy"
+                />
+              </button>
+
+              <button class="exp-gallery-item" type="button">
+                <img
+                  src="/images/experience/znr-2.webp"
+                  alt="Formal team photograph"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+
+            <!-- Column 02 -->
+            <div class="exp-gallery-column">
+              <button class="exp-gallery-item" type="button">
+                <img
+                  src="/images/experience/znr-3.webp"
+                  alt="Team celebration"
+                  loading="lazy"
+                />
+              </button>
+
+              <button class="exp-gallery-item" type="button">
+                <img
+                  src="/images/experience/znr-4.webp"
+                  alt="Development team at the office"
+                  loading="lazy"
+                />
+              </button>
+
+              <button class="exp-gallery-item" type="button">
+                <img
+                  src="/images/experience/znr-5.webp"
+                  alt="Team gathering"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+
+            <!-- Column 03 -->
+            <div class="exp-gallery-column">
+              <button
+                class="exp-gallery-item exp-gallery-portrait"
+                type="button"
+              >
+                <img
+                  src="/images/experience/znr-7.webp"
+                  alt="Formal event portrait"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+
+            <!-- Column 04 -->
+            <div class="exp-gallery-column">
+              <button class="exp-gallery-item" type="button">
+                <img
+                  src="/images/experience/znr-6.webp"
+                  alt="Traditional lamp-lighting ceremony"
+                  loading="lazy"
+                />
+              </button>
+
+              <button class="exp-gallery-item" type="button">
+                <img
+                  src="/images/experience/znr-8.webp"
+                  alt="Office gathering"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="heading">
+          <span>SELECTED WORK</span>
+          <h2>Ideas made real.</h2>
+          <p>Explore projects across web, mobile and AI.</p>
+        </div>
+
+        <div class="work-carousel-wrapper">
+          <div class="work-carousel-top">
+            <div class="work-live-status">
+              <span class="work-status-dot"></span>
+              <span id="rotation-status">AUTO ROTATING</span>
+            </div>
+
+            <span id="counter">01 / 10</span>
+          </div>
+
+          <div
+            id="projects"
+            class="projects-3d"
+            tabindex="0"
+            aria-label="Interactive project carousel"
+          >
+            <div id="project-ring" class="project-ring"></div>
+          </div>
+
+          <div class="work-project-info">
+            <span class="work-selected-label"> FEATURED PROJECT </span>
+
+            <h3 id="active-project-name">Chatty</h3>
+
+            <p id="active-project-type">Real-time messaging platform</p>
+
+            <div id="active-project-tags"></div>
+          </div>
+
+          <div class="work-carousel-navigation">
+            <button id="prev" aria-label="Previous project">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+            <button id="rotation-toggle" aria-label="Pause rotation">
+              <i class="fa-solid fa-pause"></i>
+            </button>
+
+            <button id="next" aria-label="Next project">
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- <div class="work-carousel-hint">
+            <span>
+              <i class="fa-solid fa-hand-pointer"></i>
+              Drag to explore
+            </span>
+
+            <span class="work-hint-divider"></span>
+
+            <span>Hover to pause</span>
+
+            <span class="work-hint-divider"></span>
+
+            <span>Click to view project</span>
+          </div> -->
+        </div>
+
+        <!-- <p class="work-artwork-note">
+          Project artwork is illustrative, not application screenshots.
+        </p> -->
+      </section>
+
+      <!-- =====================================
+     CINEMATIC QUOTE SECTION
+====================================== -->
+
+      <section class="cinematic-quote" id="philosophy">
+        <div class="quote-container">
+          <span class="quote-symbol" aria-hidden="true"> “ </span>
+
+          <blockquote class="quote-content">
+            <span class="quote-line quote-line-first">
+              The future is not something we wait for.
+            </span>
+
+            <span class="quote-line quote-line-main">
+              It's something we build.
+            </span>
+
+            <span class="quote-line quote-line-last">
+              One idea, one line of code at a time.
+            </span>
+          </blockquote>
+
+          <div class="quote-author">— My Engineering Philosophy</div>
+        </div>
+      </section>
+
+      <section id="research">
+        <div class="heading">
+          <span>RESEARCH & INNOVATION</span>
+          <h2>Learning through research.</h2>
+          <p>Exploring the intersection of mathematics and technology.</p>
+        </div>
+
+        <article class="research">
+          <!-- Mathematical Artwork -->
+          <div class="research-art" aria-hidden="true">
+            <div class="research-orbit"></div>
+            <div class="research-orbit research-orbit-inner"></div>
+
+            <span class="research-sigma">∑</span>
+            <span class="research-pi">π</span>
+            <span class="research-root">√</span>
+            <span class="research-theta">θ</span>
+          </div>
+
+          <!-- Research Content -->
+          <div class="research-content">
+            <div class="research-meta">
+              <small>FINAL-YEAR GROUP RESEARCH · SLIIT</small>
+
+              <span class="research-status"> <i></i> In Progress </span>
+            </div>
+
+            <h3>Sankhya<span>.</span></h3>
+
+            <h4>
+              An Intelligent Mathematics Micro-Learning Platform for O/L
+              Students
+            </h4>
+
+            <p>
+              A collaborative final-year research project focused on developing
+              an intelligent and interactive mathematics learning platform for
+              Sri Lankan G.C.E. Ordinary Level students.
+            </p>
+
+            <div class="research-component">
+              <small>MY INDIVIDUAL RESEARCH COMPONENT</small>
+
+              <h4>Construction-Aware Error-to-Learning Engine</h4>
+
+              <p>
+                My research focuses on analysing ruler and compass interactions,
+                identifying geometric construction errors, and providing
+                adaptive Sinhala learning guidance through rule-based
+                mathematical validation and offline learning capabilities.
+              </p>
+            </div>
+
+            <div class="research-tech">
+              <span>React.js</span>
+              <span>TypeScript</span>
+              <span>Python</span>
+              <span>FastAPI</span>
+              <span>SVG</span>
+              <span>Canvas</span>
+              <span>PostgreSQL</span>
+            </div>
+
+            <div class="research-footer">
+              <i class="fa-solid fa-graduation-cap"></i>
+              Sri Lanka Institute of Information Technology
+            </div>
+          </div>
+        </article>
+      </section>
+      <section id="journey" class="journey-section">
+        <div class="heading journey-heading">
+          <span>MY JOURNEY</span>
+
+          <h2>Milestones<span>.</span></h2>
+
+          <p>Defining moments of my path.</p>
+
+          <div class="journey-heading-line"></div>
+        </div>
+
+        <div class="journey-timeline">
+          <div class="journey-track" aria-hidden="true">
+            <div class="journey-progress"></div>
+          </div>
+
+          <!-- 01 / PRIMARY SCHOOL -->
+
+          <article class="journey-item">
+            <div class="journey-dot"></div>
+
+            <div class="journey-date">
+              <span>2007</span>
+            </div>
+
+            <div class="journey-content">
+              <div class="journey-copy">
+                <span class="journey-category"> 01 / THE BEGINNING </span>
+
+                <h3>Where It All Began: Stepping into Primary School.</h3>
+
+                <p>
+                  My educational journey began in 2007 at A/Bandaranayake Model
+                  Primary School, Anuradhapura. These early years laid the
+                  foundation for my education, introducing me to new
+                  experiences, friendships and the excitement of learning.
+                </p>
+              </div>
+
+              <figure class="journey-photo journey-portrait">
+                <div class="journey-photo-fallback">
+                  <i class="fa-solid fa-school"></i>
+                  <span>THE BEGINNING</span>
+                </div>
+
+                <img
+                  src="/journey/primary-school.jpg"
+                  alt="Primary school memories"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </article>
+
+          <!-- 02 / SECONDARY SCHOOL -->
+
+          <article class="journey-item journey-reverse">
+            <div class="journey-dot"></div>
+
+            <div class="journey-date">
+              <span>2012</span>
+            </div>
+
+            <div class="journey-content">
+              <div class="journey-copy">
+                <span class="journey-category"> 02 / A NEW CHAPTER </span>
+
+                <h3>
+                  Starting a New Chapter at Walisingha Harischandra College.
+                </h3>
+
+                <p>
+                  In 2012, I continued my education at A/Walisingha Harischandra
+                  College, Anuradhapura. This marked the beginning of a new
+                  chapter filled with academic growth, meaningful experiences
+                  and opportunities to discover my interests.
+                </p>
+              </div>
+
+              <figure class="journey-photo">
+                <div class="journey-photo-fallback">
+                  <i class="fa-solid fa-school-flag"></i>
+                  <span>SCHOOL LIFE</span>
+                </div>
+
+                <img
+                  src="/journey/secondary-school.jpg"
+                  alt="Walisingha Harischandra College"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </article>
+
+          <!-- 03 / ORDINARY LEVEL -->
+
+          <article class="journey-item">
+            <div class="journey-dot"></div>
+
+            <div class="journey-date">
+              <span>2017 — December</span>
+            </div>
+
+            <div class="journey-content">
+              <div class="journey-copy">
+                <span class="journey-category"> 03 / ACADEMIC MILESTONE </span>
+
+                <h3>Completing O/Levels at Walisingha Harischandra College.</h3>
+
+                <p>
+                  In December 2017, I completed my G.C.E. Ordinary Level
+                  examinations at A/Walisingha Harischandra College. This
+                  milestone marked an important transition in my academic
+                  journey, preparing me for the next stage of my education.
+                </p>
+              </div>
+
+              <figure class="journey-photo">
+                <div class="journey-photo-fallback">
+                  <i class="fa-solid fa-book-open"></i>
+                  <span>ORDINARY LEVELS</span>
+                </div>
+
+                <img
+                  src="/journey/ol-memories.jpg"
+                  alt="Ordinary Level school memories"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </article>
+
+          <!-- 04 / ADVANCED LEVEL -->
+
+          <article class="journey-item journey-reverse">
+            <div class="journey-dot"></div>
+
+            <div class="journey-date">
+              <span>2020 — October</span>
+            </div>
+
+            <div class="journey-content">
+              <div class="journey-copy">
+                <span class="journey-category"> 04 / MOVING FORWARD </span>
+
+                <h3>Completing A/Levels at Walisingha Harischandra College.</h3>
+
+                <p>
+                  October 2020 marked the completion of my G.C.E. Advanced Level
+                  examinations at A/Walisingha Harischandra College. It was a
+                  defining chapter in my educational journey, bringing my school
+                  years to a close and opening the door to higher education.
+                </p>
+              </div>
+
+              <figure class="journey-photo">
+                <div class="journey-photo-fallback">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                  <span>ADVANCED LEVELS</span>
+                </div>
+
+                <img
+                  src="/journey/al-memories.jpg"
+                  alt="Advanced Level school memories"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </article>
+
+          <!-- 05 / SLIIT -->
+
+          <article class="journey-item">
+            <div class="journey-dot"></div>
+
+            <div class="journey-date">
+              <span>2023 — October</span>
+            </div>
+
+            <div class="journey-content">
+              <div class="journey-copy">
+                <span class="journey-category"> 05 / HIGHER EDUCATION </span>
+
+                <h3>Unlocking New Horizons: Beginning My Journey at SLIIT.</h3>
+
+                <p>
+                  In October 2023, I began pursuing my BSc (Hons) in Information
+                  Technology at the Sri Lanka Institute of Information
+                  Technology (SLIIT). This was the beginning of an exciting
+                  journey into programming, software engineering and modern
+                  technologies, where I started transforming my interest in
+                  technology into practical skills and meaningful software
+                  projects.
+                </p>
+              </div>
+
+              <figure class="journey-photo journey-portrait">
+                <div class="journey-photo-fallback">
+                  <img
+                    src="/logos/sliit.png"
+                    alt="SLIIT logo"
+                    class="journey-fallback-logo"
+                  />
+                </div>
+
+                <img
+                  src="/journey/sliit.jpg"
+                  alt="University life at SLIIT"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </article>
+
+          <!-- 06 / INTERNSHIP -->
+
+          <article class="journey-item journey-reverse">
+            <div class="journey-dot"></div>
+
+            <div class="journey-date">
+              <span>2025 — December</span>
+            </div>
+
+            <div class="journey-content">
+              <div class="journey-copy">
+                <span class="journey-category">
+                  06 / PROFESSIONAL BEGINNING
+                </span>
+
+                <h3>
+                  Opening a New Chapter: Selected for an Internship at ZNR
+                  Solutions.
+                </h3>
+
+                <p>
+                  In December 2025, I took my first step into the professional
+                  software industry by joining ZNR Solutions as a Software
+                  Engineer Intern. This opportunity allowed me to apply my
+                  academic knowledge to practical software development,
+                  strengthen my technical abilities and gain valuable experience
+                  in a professional environment.
+                </p>
+              </div>
+
+              <figure class="journey-photo journey-portrait">
+                <div class="journey-photo-fallback">
+                  <img
+                    src="/logos/znr.png"
+                    alt="ZNR Solutions logo"
+                    class="journey-fallback-logo"
+                  />
+                </div>
+
+                <img
+                  src="/journey/znr-intern.jpg"
+                  alt="Software engineering internship at ZNR"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </article>
+
+          <!-- 07 / ASSOCIATE SOFTWARE ENGINEER -->
+
+          <article class="journey-item journey-current">
+            <div class="journey-dot"></div>
+
+            <div class="journey-date">
+              <span>2026 — April</span>
+            </div>
+
+            <div class="journey-content">
+              <div class="journey-copy">
+                <span class="journey-category"> 07 / CAREER GROWTH </span>
+
+                <h3>
+                  The Next Chapter at ZNR: Promoted to Associate Software
+                  Engineer.
+                </h3>
+
+                <p>
+                  In April 2026, I reached another important milestone in my
+                  professional journey by progressing from Software Engineer
+                  Intern to Associate Software Engineer at ZNR Solutions. This
+                  transition represents the experience, dedication and technical
+                  growth developed throughout my journey. I continue to build my
+                  expertise, embrace new challenges and contribute to meaningful
+                  software solutions.
+                </p>
+
+                <div class="journey-current-status">
+                  <span></span>
+                  CURRENT CHAPTER
+                </div>
+              </div>
+
+              <figure class="journey-photo">
+                <div class="journey-photo-fallback">
+                  <img
+                    src="/logos/znr.png"
+                    alt="ZNR Solutions logo"
+                    class="journey-fallback-logo"
+                  />
+                </div>
+
+                <img
+                  src="/journey/znr-associate.jpg"
+                  alt="Associate Software Engineer at ZNR"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </article>
+        </div>
+
+        <!-- TIMELINE ENDING -->
+
+        <div class="journey-ending">
+          <div class="journey-ending-icon">
+            <i class="fa-solid fa-infinity"></i>
+          </div>
+
+          <h3>Still writing my story.</h3>
+
+          <p>Every milestone is the beginning of something new.</p>
+
+          <!-- <span class="journey-ending-label">
+            <span class="journey-live-dot"></span>
+            THE JOURNEY CONTINUES
+          </span> -->
+        </div>
+      </section>
+      <section class="connect-marquee" aria-label="Let's connect">
+        <div class="marquee-row">
+          <div class="marquee-track marquee-left">
+            <span>Think. Build. Evolve. ✳ Think. Build. Evolve. ✳ </span>
+            <span aria-hidden="true"
+              >Think. Build. Evolve. ✳ Think. Build. Evolve. ✳
+            </span>
+          </div>
+        </div>
+
+        <div class="marquee-row">
+          <div class="marquee-track marquee-right">
+            <span>Let's connect ↗ Let's connect ↗ </span>
+            <span aria-hidden="true">Let's connect ↗ Let's connect ↗ </span>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="contact-section">
+        <!-- ANIMATED BACKGROUND -->
+
+        <div class="contact-background" aria-hidden="true">
+          <div class="contact-machine">
+            <div class="machine-outer-ring"></div>
+            <div class="machine-inner-ring"></div>
+
+            <div class="machine-module" style="--i: 0"></div>
+            <div class="machine-module" style="--i: 1"></div>
+            <div class="machine-module" style="--i: 2"></div>
+            <div class="machine-module" style="--i: 3"></div>
+            <div class="machine-module" style="--i: 4"></div>
+            <div class="machine-module" style="--i: 5"></div>
+            <div class="machine-module" style="--i: 6"></div>
+            <div class="machine-module" style="--i: 7"></div>
+            <div class="machine-module" style="--i: 8"></div>
+            <div class="machine-module" style="--i: 9"></div>
+            <div class="machine-module" style="--i: 10"></div>
+            <div class="machine-module" style="--i: 11"></div>
+          </div>
+        </div>
+
+        <!-- SECTION HEADING -->
+
+        <div class="heading contact-heading contact-reveal">
+          <span>GET IN TOUCH</span>
+
+          <h2>Let's connect<span>.</span></h2>
+
+          <p>
+            Great ideas begin with a conversation. Let's turn them into
+            something meaningful.
+          </p>
+        </div>
+
+        <!-- MAIN CONTACT PANEL -->
+
+        <div class="contact-hub">
+          <!-- LEFT PANEL -->
+
+          <div class="contact-panel contact-social-panel contact-reveal">
+            <div class="contact-panel-heading">
+              <span>01 / CONNECTIONS</span>
+
+              <h3>Find me online.</h3>
+
+              <p>Explore my work and connect with me.</p>
+            </div>
+
+            <div class="contact-links">
+              <!-- EMAIL -->
+
+              <a
+                class="contact-link-card"
+                href="mailto:wikumsurindu542@gmail.com"
+              >
+                <div class="contact-link-icon">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <div class="contact-link-info">
+                  <small>EMAIL</small>
+                  <h4>wikumsurindu542@gmail.com</h4>
+                </div>
+
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square contact-link-arrow"
+                ></i>
+              </a>
+
+              <!-- LINKEDIN -->
+
+              <a
+                class="contact-link-card"
+                href="https://www.linkedin.com/in/wikum-surindu-bb748b30a/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="contact-link-icon">
+                  <i class="fa-brands fa-linkedin-in"></i>
+                </div>
+
+                <div class="contact-link-info">
+                  <small>LINKEDIN</small>
+                  <h4>Connect with me</h4>
+                </div>
+
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square contact-link-arrow"
+                ></i>
+              </a>
+
+              <!-- WHATSAPP -->
+
+              <a
+                class="contact-link-card"
+                href="https://wa.me/94703141361"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="contact-link-icon">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </div>
+
+                <div class="contact-link-info">
+                  <small>WHATSAPP</small>
+                  <h4>+94 70 314 1361</h4>
+                </div>
+
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square contact-link-arrow"
+                ></i>
+              </a>
+
+              <!-- INSTAGRAM -->
+
+              <a
+                class="contact-link-card"
+                href="https://www.instagram.com/wikum_surindu/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="contact-link-icon">
+                  <i class="fa-brands fa-instagram"></i>
+                </div>
+
+                <div class="contact-link-info">
+                  <small>INSTAGRAM</small>
+                  <h4>@wikum_surindu</h4>
+                </div>
+
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square contact-link-arrow"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- RIGHT PANEL -->
+
+          <div class="contact-panel contact-location-panel contact-reveal">
+            <div class="contact-panel-heading">
+              <span>02 / LOCATION</span>
+
+              <h3>Beyond boundaries.</h3>
+
+              <p>Connecting through technology.</p>
+            </div>
+
+            <div class="contact-location-card">
+              <div class="contact-location-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+
+              <div>
+                <h4>Colombo, Sri Lanka</h4>
+                <p>Based in Sri Lanka</p>
+              </div>
+
+              <div class="contact-location-pulse"></div>
+            </div>
+
+            <!-- MAP -->
+
+            <div class="contact-map">
+              <iframe
+                title="Map of Colombo, Sri Lanka"
+                src="https://maps.google.com/maps?q=Colombo%2C%20Sri%20Lanka&t=&z=11&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="260"
+                loading="eager"
+                referrerpolicy="no-referrer"
+                allowfullscreen
+              ></iframe>
+
+              <a
+                class="contact-map-button"
+                href="https://www.google.com/maps/search/?api=1&query=Colombo+Sri+Lanka"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-solid fa-map-location-dot"></i>
+                Open in Maps
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+
+            <div class="contact-location-footer">
+              <i class="fa-solid fa-earth-asia"></i>
+
+              <span> LOCAL ROOTS. GLOBAL MINDSET. </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANIMATED SIGNATURE -->
+
+        <div class="contact-ending contact-reveal">
+          <div class="contact-ending-symbol">
+            <i class="fa-solid fa-code"></i>
+          </div>
+
+          <h3>Something great starts here.</h3>
+
+          <p>
+            Every connection is an opportunity to create something meaningful.
+          </p>
+
+          <div class="contact-signature">
+            <span>THINK.</span>
+            <span>BUILD.</span>
+            <span>CONNECT.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="portfolio-footer">
+      <nav class="footer-navigation" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#work">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#journey">Milestones</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer-copyright">
+        <p>
+          Copyright &copy; <span id="footer-year">2026</span>
+          Wikum Surindu. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+    <button
+      id="back-to-top"
+      class="back-to-top"
+      type="button"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <dialog
+      id="detail"
+      class="project-showcase"
+      aria-labelledby="showcase-title"
+    >
+      <div class="showcase-header">
+        <span>PORTFOLIO / PROJECT SHOWCASE</span>
+
+        <button id="close" type="button" aria-label="Close project details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="detailbody"></div>
+    </dialog>
+  </body>
+</html>

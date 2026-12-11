@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Animated cyber octopus">
+<style>
+.arm{fill:none;stroke:#17191e;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;transform-origin:80px 79px;animation:sway 3.8s ease-in-out infinite alternate}.right{animation-direction:alternate-reverse}.trace{fill:none;stroke:#00baff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:pulse 5s infinite}.node{fill:#00baff;animation:pulse 5s infinite}.eye{fill:#82909f;animation:eyes 5s infinite} @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}} @keyframes pulse{0%,58%,100%{opacity:.13}68%,80%{opacity:1;filter:drop-shadow(0 0 3px #00baff)}90%{opacity:.3}} @keyframes eyes{0%,58%,100%{fill:#82909f}68%,80%{fill:#00cfff}} svg:hover .trace,svg:hover .node{animation:none;opacity:1;filter:drop-shadow(0 0 3px #00baff)} @media(prefers-reduced-motion:reduce){.arm,.trace,.node,.eye{animation:none}}
+</style>
+<g class="arm"><path d="M65 76 C42 104 19 77 33 58 S18 32 15 49"/><path d="M62 87 C37 115 9 102 14 83 S35 73 31 87"/><path d="M68 95 C53 123 24 141 22 119 S43 103 42 118"/><path d="M77 99 C75 126 57 151 45 138 S50 120 57 130"/></g>
+<g class="arm right"><path d="M95 76 C118 104 141 77 127 58 S142 32 145 49"/><path d="M98 87 C123 115 151 102 146 83 S125 73 129 87"/><path d="M92 95 C107 123 136 141 138 119 S117 103 118 118"/><path d="M83 99 C85 126 103 151 115 138 S110 120 103 130"/></g>
+<path d="M80 12 C53 12 43 35 47 58 C49 73 60 80 62 95 Q80 112 98 95 C100 80 111 73 113 58 C117 35 107 12 80 12Z" fill="#17191e" stroke="#414752" stroke-width="1.5"/>
+<g class="trace"><path d="M80 23 V43 L72 51 V65 L80 73 V95 M64 28 V39 L57 46 V58 M96 28 V39 L103 46 V58 M72 29 V38 M88 29 V38 M88 48 V65 L80 73 M65 80 L55 92 M95 80 L105 92"/><path d="M56 94 Q36 116 22 101 M104 94 Q124 116 138 101 M70 105 Q61 126 50 136 M90 105 Q99 126 110 136"/></g>
+<g class="node"><circle cx="80" cy="23" r="2.8"/><circle cx="64" cy="28" r="2.5"/><circle cx="96" cy="28" r="2.5"/><circle cx="80" cy="73" r="3"/><circle cx="72" cy="29" r="2"/><circle cx="88" cy="29" r="2"/></g>
+<path class="eye" d="M55 61 Q66 57 72 73 Q60 74 55 61Z M105 61 Q94 57 88 73 Q100 74 105 61Z"/>
+</svg>
